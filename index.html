@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cappy &amp; Carrie — Coloring Books &amp; LINE Stickers</title>
+<meta name="description" content="Cappy &amp; Carrie: 7 Bold &amp; Easy coloring books on Amazon and animated LINE stickers. Two chubby capybaras, one cozy link page.">
+<meta name="theme-color" content="#FDF4E3">
+<style>
+  :root{
+    --cream:#FDF6E8;
+    --cream-2:#FFFBF4;
+    --paper:#FFFFFF;
+    --brown-900:#4A2F1B;
+    --brown-800:#5C3B22;
+    --brown-600:#7C5637;
+    --brown-400:#A98663;
+    --yuzu:#F2A21A;
+    --yuzu-deep:#DD8A08;
+    --yuzu-soft:#FFE8B7;
+    --yuzu-tint:#FFF3D8;
+    --leaf:#5F8C49;
+    --leaf-soft:#E7F1DC;
+    --line:#EFE0C6;
+    --shadow:0 8px 22px rgba(122, 82, 34, .09);
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans JP", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+    color:var(--brown-900);
+    background:
+      radial-gradient(1200px 500px at 50% -160px, #FFE9BC 0%, rgba(255,233,188,0) 70%),
+      #F6EBD8;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  .page{
+    position:relative;
+    max-width:430px;
+    margin:0 auto;
+    padding:14px 18px 34px;
+    background:
+      radial-gradient(520px 260px at 50% -80px, #FFE7B2 0%, rgba(255,231,178,0) 100%),
+      linear-gradient(180deg, #FFF9EE 0%, #FBF1DE 100%);
+    min-height:100vh;
+    box-shadow:0 0 60px rgba(96, 62, 22, .10);
+    overflow:hidden;
+  }
+  .page::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:radial-gradient(rgba(196, 157, 100, .16) 1px, transparent 1.2px);
+    background-size:18px 18px;
+    opacity:.55;
+    pointer-events:none;
+    mask-image:linear-gradient(180deg, rgba(0,0,0,0) 0%, #000 12%, #000 88%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,0) 0%, #000 12%, #000 88%, rgba(0,0,0,0) 100%);
+  }
+  .page > *{position:relative;}
+
+  /* language switch */
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:6px;
+  }
+  .brandmark{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.14em;
+    color:var(--brown-400);
+    text-transform:uppercase;
+  }
+  .lang{
+    display:inline-flex;
+    background:rgba(255,255,255,.75);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:3px;
+    gap:2px;
+  }
+  .lang button{
+    appearance:none;
+    border:0;
+    background:transparent;
+    font:inherit;
+    font-size:11px;
+    font-weight:700;
+    color:var(--brown-600);
+    padding:5px 9px;
+    border-radius:999px;
+    cursor:pointer;
+    line-height:1;
+  }
+  .lang button.is-active{
+    background:var(--brown-800);
+    color:#FFF7E6;
+  }
+
+  /* hero */
+  .hero{
+    text-align:center;
+    padding:6px 4px 12px;
+  }
+  .avatar-wrap{
+    position:relative;
+    width:112px;
+    height:112px;
+    margin:2px auto 10px;
+  }
+  .avatar-wrap::before{
+    content:"";
+    position:absolute;
+    inset:-8px;
+    border-radius:50%;
+    background:radial-gradient(circle at 50% 40%, #FFE1A0 0%, rgba(255,225,160,.0) 72%);
+  }
+  .avatar{
+    position:relative;
+    width:112px;
+    height:112px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #FFFFFF;
+    box-shadow:0 10px 24px rgba(140, 90, 30, .22);
+  }
+  .title{
+    margin:0;
+    font-size:29px;
+    line-height:1.15;
+    font-weight:800;
+    letter-spacing:-.2px;
+    color:var(--brown-900);
+  }
+  .handle{
+    margin:3px 0 9px;
+    font-size:12.5px;
+    color:var(--brown-400);
+    font-weight:600;
+    letter-spacing:.02em;
+  }
+  .chips{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-bottom:11px;
+  }
+  .chip{
+    font-size:11px;
+    font-weight:700;
+    color:var(--brown-600);
+    background:#FFF4DB;
+    border:1px solid #F3DCA9;
+    padding:4px 10px;
+    border-radius:999px;
+  }
+  .chip.leaf{color:#476B35;background:var(--leaf-soft);border-color:#CFE0BC;}
+  .bio{
+    margin:0 auto;
+    max-width:340px;
+    font-size:13.5px;
+    color:var(--brown-600);
+    line-height:1.62;
+  }
+  .bio .l2{display:block;color:var(--brown-800);font-weight:600;}
+
+  /* wave divider */
+  .divider{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:14px 2px 4px;
+    color:var(--yuzu);
+    font-size:14px;
+  }
+  .divider::before, .divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg, rgba(226,196,146,0), #E3C99A 50%, rgba(226,196,146,0));
+  }
+
+  /* sections */
+  .section{margin-top:16px;}
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:7px;
+    margin:0 2px 6px;
+  }
+  .sec-head .emoji{font-size:16px;line-height:1;}
+  .sec-head h2{
+    margin:0;
+    font-size:16.5px;
+    font-weight:800;
+    color:var(--brown-900);
+    letter-spacing:.01em;
+  }
+  .sec-note{
+    margin:0 2px 10px;
+    font-size:11.5px;
+    color:var(--brown-400);
+    font-weight:600;
+  }
+
+  /* LINE cards */
+  .link-card{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:11px 12px;
+    box-shadow:var(--shadow);
+    margin-bottom:10px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .link-card:active{transform:scale(.985);}
+  .link-card:hover{box-shadow:0 10px 26px rgba(122,82,34,.15);}
+  .line-thumb{
+    flex:0 0 58px;
+    width:58px;
+    height:58px;
+    border-radius:16px;
+    object-fit:cover;
+    background:#FFF7E4;
+    border:1px solid #F1E2C4;
+  }
+  .link-body{flex:1;min-width:0;}
+  .badge-row{display:flex;gap:5px;align-items:center;margin-bottom:2px;}
+  .badge{
+    display:inline-block;
+    font-size:9.5px;
+    font-weight:800;
+    letter-spacing:.08em;
+    padding:2px 7px;
+    border-radius:999px;
+    line-height:1.35;
+  }
+  .badge.sale{background:var(--leaf-soft);color:#3F642C;border:1px solid #C8DDAD;}
+  .badge.new{background:#FFE6B5;color:#8A5600;border:1px solid #F1CE86;}
+  .link-title{
+    font-size:13.5px;
+    font-weight:800;
+    color:var(--brown-900);
+    line-height:1.3;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .link-sub{
+    font-size:11.5px;
+    color:var(--brown-600);
+    margin-top:2px;
+  }
+  .go{
+    flex:0 0 30px;
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    background:#FFF1D2;
+    color:var(--brown-800);
+    display:grid;
+    place-items:center;
+    font-size:15px;
+    font-weight:800;
+  }
+
+  .btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    width:100%;
+    padding:12px 14px;
+    border-radius:16px;
+    font-size:13px;
+    font-weight:800;
+    border:1px solid var(--line);
+    background:#FFFDF7;
+    color:var(--brown-800);
+    box-shadow:0 4px 12px rgba(122,82,34,.06);
+    transition:transform .15s ease;
+  }
+  .btn:active{transform:scale(.985);}
+  .btn.primary{
+    background:linear-gradient(180deg, #FFD980 0%, #F6B73C 100%);
+    border-color:#E8A92B;
+    color:#4A2E08;
+  }
+
+  /* books */
+  .series{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    margin:14px 2px 8px;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.02em;
+    color:var(--brown-600);
+    text-transform:uppercase;
+  }
+  .series::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:#E7D3AF;
+  }
+  .series:first-of-type{margin-top:2px;}
+  .book-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:11px;
+  }
+  .book{
+    display:flex;
+    flex-direction:column;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .book:active{transform:scale(.985);}
+  .book:hover{box-shadow:0 10px 26px rgba(122,82,34,.15);}
+  .book-cover{
+    position:relative;
+    aspect-ratio:1 / 1.03;
+    overflow:hidden;
+    background:#F5E9D2;
+  }
+  .book-cover img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  .price{
+    position:absolute;
+    left:8px;
+    bottom:8px;
+    font-size:10.5px;
+    font-weight:800;
+    background:rgba(255,255,255,.94);
+    color:var(--brown-900);
+    border:1px solid #EAD7B4;
+    padding:2px 7px;
+    border-radius:999px;
+    box-shadow:0 2px 6px rgba(90,60,20,.14);
+  }
+  .book-info{
+    padding:9px 10px 10px;
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+    flex:1;
+  }
+  .book-title{
+    font-size:12.5px;
+    font-weight:800;
+    line-height:1.28;
+    color:var(--brown-900);
+  }
+  .book-sub{
+    font-size:10.8px;
+    line-height:1.38;
+    color:var(--brown-600);
+    flex:1;
+  }
+  .book-cta{
+    margin-top:5px;
+    font-size:10.8px;
+    font-weight:800;
+    color:var(--yuzu-deep);
+  }
+  .book.wide{
+    grid-column:1 / -1;
+    flex-direction:row;
+  }
+  .book.wide .book-cover{
+    flex:0 0 44%;
+    aspect-ratio:auto;
+  }
+  .book.wide .book-info{justify-content:center;padding:12px 13px;}
+  .book.wide .book-title{font-size:14px;}
+
+  /* comic */
+  .comic{
+    margin:0;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:10px;
+    box-shadow:var(--shadow);
+  }
+  .comic img{
+    width:88%;
+    margin:0 auto;
+    border-radius:13px;
+  }
+  html[lang="ja"] .bio{word-break:keep-all;}
+  .comic figcaption{
+    text-align:center;
+    font-size:11.5px;
+    color:var(--brown-600);
+    padding:8px 4px 2px;
+    font-weight:600;
+  }
+
+  /* social */
+  .social-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .social-btn{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:2px;
+    padding:12px 8px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    font-size:13px;
+    font-weight:800;
+    color:var(--brown-900);
+    transition:transform .15s ease;
+  }
+  .social-btn:active{transform:scale(.985);}
+  .social-btn small{
+    font-size:10.5px;
+    font-weight:600;
+    color:var(--brown-400);
+  }
+
+  .footer{
+    text-align:center;
+    margin-top:22px;
+    color:var(--brown-400);
+    font-size:11px;
+  }
+  .footer p{margin:0 0 3px;}
+  .footer .tiny{font-size:10px;line-height:1.5;opacity:.9;}
+
+  @media (min-width:480px){
+    body{padding:18px 0;}
+    .page{border-radius:28px;min-height:calc(100vh - 36px);}
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <div class="topbar">
+    <span class="brandmark">Cappy &amp; Co.</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="is-active" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="avatar-wrap">
+      <img class="avatar" src="assets/avatar.jpg" width="112" height="112" alt="Cappy and Carrie, two watercolor capybaras with a yuzu on top">
+    </div>
+    <h1 class="title">Cappy &amp; Carrie</h1>
+    <p class="handle">@cappyandcarrie</p>
+    <div class="chips">
+      <span class="chip" data-en="Coloring Books" data-ja="ぬりえ絵本" data-ko="컬러링북">Coloring Books</span>
+      <span class="chip leaf" data-en="LINE Stickers" data-ja="LINEスタンプ" data-ko="LINE 이모티콘">LINE Stickers</span>
+    </div>
+    <p class="bio">
+      <span class="l1" data-en="Two chubby capybaras with a little yuzu on their heads." data-ja="頭に小さなゆずをのせた、ぽっちゃりカピバラのふたり。" data-ko="머리에 작은 유자를 올린 포동포동 카피바라 두 마리.">Two chubby capybaras with a little yuzu on their heads.</span>
+      <span class="l2" data-en="Coloring books &amp; animated LINE stickers for cozy little moments. 🍊" data-ja="ぬりえ絵本と、動くLINEスタンプで、ほっこりする毎日を。🍊" data-ko="컬러링북과 움직이는 LINE 이모티콘으로 따뜻한 순간을. 🍊">Coloring books &amp; animated LINE stickers for cozy little moments. 🍊</span>
+    </p>
+  </header>
+
+  <div class="divider" aria-hidden="true">🍊</div>
+
+  <!-- LINE STICKERS -->
+  <section class="section" id="line">
+    <div class="sec-head">
+      <span class="emoji" aria-hidden="true">💬</span>
+      <h2 data-en="LINE Stickers" data-ja="LINEスタンプ" data-ko="LINE 이모티콘">LINE Stickers</h2>
+    </div>
+    <p class="sec-note" data-en="Official LINE STORE · Animated stickers · US$1.99" data-ja="公式LINE STORE・動くスタンプ・US$1.99" data-ko="공식 LINE STORE · 움직이는 스티커 · US$1.99">Official LINE STORE · Animated stickers · US$1.99</p>
+
+    <a class="link-card" href="https://line.me/S/sticker/38976659" target="_blank" rel="noopener">
+      <img class="line-thumb" src="assets/line1.png" width="58" height="58" alt="Cappy &amp; Carrie: Moving Capybaras LINE sticker main image">
+      <span class="link-body">
+        <span class="badge-row"><span class="badge sale" data-en="ON SALE" data-ja="販売中" data-ko="판매 중">ON SALE</span></span>
+        <span class="link-title">Cappy &amp; Carrie: Moving Capybaras</span>
+        <span class="link-sub" data-en="Animated stickers · US$1.99" data-ja="動くスタンプ・US$1.99" data-ko="움직이는 스티커 · US$1.99">Animated stickers · US$1.99</span>
+      </span>
+      <span class="go" aria-hidden="true">›</span>
+    </a>
+
+    <a class="link-card" href="https://store.line.me/stickershop/product/39065929/en" target="_blank" rel="noopener">
+      <img class="line-thumb" src="assets/line2.png" width="58" height="58" alt="Bento Buddy: Cute Food &amp; Daily Life LINE sticker main image">
+      <span class="link-body">
+        <span class="badge-row"><span class="badge new" data-en="NEW · ON SALE" data-ja="NEW・販売中" data-ko="NEW · 판매 중">NEW · ON SALE</span></span>
+        <span class="link-title">Bento Buddy: Cute Food &amp; Daily Life</span>
+        <span class="link-sub" data-en="Animated stickers · US$1.99" data-ja="動くスタンプ・US$1.99" data-ko="움직이는 스티커 · US$1.99">Animated stickers · US$1.99</span>
+      </span>
+      <span class="go" aria-hidden="true">›</span>
+    </a>
+
+    <a class="btn primary" href="https://line.me/S/shop/sticker/author/6919092" target="_blank" rel="noopener">
+      <span data-en="See all our LINE stickers" data-ja="LINEスタンプをすべて見る" data-ko="LINE 이모티콘 전체 보기">See all our LINE stickers</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <!-- COLORING BOOKS -->
+  <section class="section" id="books">
+    <div class="sec-head">
+      <span class="emoji" aria-hidden="true">📚</span>
+      <h2 data-en="Coloring Books" data-ja="ぬりえ絵本" data-ko="컬러링북">Coloring Books</h2>
+    </div>
+    <p class="sec-note" data-en="Bold &amp; Easy · 50 designs · Ages 4–8 · Paperback · US$9.99 on Amazon" data-ja="Bold &amp; Easy・50点・4〜8歳向け・ペーパーバック・AmazonでUS$9.99" data-ko="Bold &amp; Easy · 50점 · 4~8세 · 페이퍼백 · Amazon US$9.99">Bold &amp; Easy · 50 designs · Ages 4–8 · Paperback · US$9.99 on Amazon</p>
+
+    <h3 class="series">Cappy the Capybara · Books 1–4</h3>
+    <div class="book-grid">
+      <a class="book" href="https://www.amazon.com/dp/B0HVTP2LY6" target="_blank" rel="noopener">
+        <div class="book-cover">
+          <img src="assets/covers/book1.jpg" width="560" height="576" loading="lazy" alt="Cover of Cappy's Big Trucks &amp; Construction coloring book">
+          <span class="price">$9.99</span>
+        </div>
+        <div class="book-info">
+          <div class="book-title">Cappy's Big Trucks &amp; Construction</div>
+          <div class="book-sub" data-en="50 big trucks, diggers &amp; construction scenes" data-ja="トラック・重機・工事現場が50点" data-ko="트럭·굴착기·공사장 50점">50 big trucks, diggers &amp; construction scenes</div>
+          <div class="book-cta" data-en="View on Amazon ↗" data-ja="Amazonで見る ↗" data-ko="Amazon에서 보기 ↗">View on Amazon ↗</div>
+        </div>
+      </a>
+
+      <a class="book" href="https://www.amazon.com/dp/B0HW5KYJJY" target="_blank" rel="noopener">
+        <div class="book-cover">
+          <img src="assets/covers/book2.jpg" width="560" height="576" loading="lazy" alt="Cover of Capybara Community Helpers Coloring Book">
+          <span class="price">$9.99</span>
+        </div>
+        <div class="book-info">
+          <div class="book-title">Capybara Community Helpers Coloring Book</div>
+          <div class="book-sub" data-en="50 jobs &amp; community helpers with Cappy" data-ja="キャピーと50のお仕事・町の助け合い" data-ko="캐피와 함께하는 50가지 직업">50 jobs &amp; community helpers with Cappy</div>
+          <div class="book-cta" data-en="View on Amazon ↗" data-ja="Amazonで見る ↗" data-ko="Amazon에서 보기 ↗">View on Amazon ↗</div>
+        </div>
+      </a>
+
+      <a class="book" href="https://www.amazon.com/dp/B0HVWK964T" target="_blank" rel="noopener">
+        <div class="book-cover">
+          <img src="assets/covers/book3.jpg" width="560" height="576" loading="lazy" alt="Cover of Cappy's Hero &amp; Military Adventures coloring book">
+          <span class="price">$9.99</span>
+        </div>
+        <div class="book-info">
+          <div class="book-title">Cappy's Hero &amp; Military Adventures</div>
+          <div class="book-sub" data-en="50 hero, knight &amp; rescue adventures" data-ja="ヒーロー・騎士・レスキュー50点" data-ko="히어로·기사·구조대 활약 50장면">50 hero, knight &amp; rescue adventures</div>
+          <div class="book-cta" data-en="View on Amazon ↗" data-ja="Amazonで見る ↗" data-ko="Amazon에서 보기 ↗">View on Amazon ↗</div>
+        </div>
+      </a>
+
+      <a class="book" href="https://www.amazon.com/dp/B0HVWVDRQP" target="_blank" rel="noopener">
+        <div class="book-cover">
+          <img src="assets/covers/book4.jpg" width="560" height="576" loading="lazy" alt="Cover of Cappy's Big Sports Adventures coloring book">
+          <span class="price">$9.99</span>
+        </div>
+        <div class="book-info">
+          <div class="book-title">Cappy's Big Sports Adventures</div>
+          <div class="book-sub" data-en="50 sports, from football to ice hockey" data-ja="サッカーからアイスホッケーまで50のスポーツ" data-ko="축구부터 아이스하키까지 50가지 스포츠">50 sports, from football to ice hockey</div>
+          <div class="book-cta" data-en="View on Amazon ↗" data-ja="Amazonで見る ↗" data-ko="Amazon에서 보기 ↗">View on Amazon ↗</div>
+        </div>
+      </a>
+    </div>
+
+    <h3 class="series">Cappy &amp; Carrie · Books 1–2</h3>
+    <div class="book-grid">
+      <a class="book" href="https://www.amazon.com/dp/B0HWZHW43W" target="_blank" rel="noopener">
+        <div class="book-cover">
+          <img src="assets/covers/book5.jpg" width="560" height="576" loading="lazy" alt="Cover of Cappy &amp; Carrie: Big Dates coloring book">
+          <span class="price">$9.99</span>
+        </div>
+        <div class="book-info">
+          <div class="book-title">Cappy &amp; Carrie: Big Dates</div>
+          <div class="book-sub" data-en="50 sweet dates with the capybara couple" data-ja="カピバラカップルの50のデート" data-ko="카피바라 커플의 달콤한 데이트 50장면">50 sweet dates with the capybara couple</div>
+          <div class="book-cta" data-en="View on Amazon ↗" data-ja="Amazonで見る ↗" data-ko="Amazon에서 보기 ↗">View on Amazon ↗</div>
+        </div>
+      </a>
+
+      <a class="book" href="https://www.amazon.com/dp/B0HWZB4359" target="_blank" rel="noopener">
+        <div class="book-cover">
+          <img src="assets/covers/book6.jpg" width="560" height="576" loading="lazy" alt="Cover of Cappy &amp; Carrie: Fairy Tale Ball coloring book">
+          <span class="price">$9.99</span>
+        </div>
+        <div class="book-info">
+          <div class="book-title">Cappy &amp; Carrie: Fairy Tale Ball</div>
+          <div class="book-sub" data-en="50 classic fairy-tale scenes" data-ja="名作童話の世界を50シーン" data-ko="명작 동화 속 50가지 장면">50 classic fairy-tale scenes</div>
+          <div class="book-cta" data-en="View on Amazon ↗" data-ja="Amazonで見る ↗" data-ko="Amazon에서 보기 ↗">View on Amazon ↗</div>
+        </div>
+      </a>
+    </div>
+
+    <h3 class="series">Bento Buddy · Book 1</h3>
+    <div class="book-grid">
+      <a class="book wide" href="https://www.amazon.com/dp/B0HXXYNGH5" target="_blank" rel="noopener">
+        <div class="book-cover">
+          <img src="assets/covers/book7.jpg" width="560" height="576" loading="lazy" alt="Cover of Bento Buddy: World Kitchen &amp; K-Food Adventures coloring book">
+          <span class="price">$9.99</span>
+        </div>
+        <div class="book-info">
+          <div class="book-title">Bento Buddy: World Kitchen &amp; K-Food Adventures</div>
+          <div class="book-sub" data-en="50 world dishes &amp; K-food with Momo &amp; friends" data-ja="モモたちと世界の料理・Kフード50品" data-ko="모모와 친구들의 세계 음식·K-푸드 50가지">50 world dishes &amp; K-food with Momo &amp; friends</div>
+          <div class="book-cta" data-en="View on Amazon ↗" data-ja="Amazonで見る ↗" data-ko="Amazon에서 보기 ↗">View on Amazon ↗</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- COMIC -->
+  <section class="section" id="comic">
+    <div class="sec-head">
+      <span class="emoji" aria-hidden="true">🍊</span>
+      <h2 data-en="Cozy Comic" data-ja="ほっこり4コマ" data-ko="따뜻한 4컷">Cozy Comic</h2>
+    </div>
+    <figure class="comic">
+      <img src="assets/comic-onsen.jpg" width="720" height="960" loading="lazy" alt="Four-panel comic: Cappy and Carrie soaking in a warm wooden onsen with yuzu">
+      <figcaption data-en="Onsen &amp; Yuzu — a 4-panel bath-time story" data-ja="温泉とゆず — 4コマ風呂のひととき" data-ko="온천과 유자 — 4컷 목욕 이야기">Onsen &amp; Yuzu — a 4-panel bath-time story</figcaption>
+    </figure>
+  </section>
+
+  <!-- SOCIAL -->
+  <section class="section" id="social">
+    <div class="sec-head">
+      <span class="emoji" aria-hidden="true">✨</span>
+      <h2 data-en="Say hi" data-ja="SNSでこんにちは" data-ko="SNS에서 만나요">Say hi</h2>
+    </div>
+    <div class="social-grid">
+      <a class="social-btn" href="https://www.instagram.com/cappyandcarrie/" target="_blank" rel="noopener">
+        <span>Instagram</span>
+        <small>@cappyandcarrie</small>
+      </a>
+      <a class="social-btn" href="https://x.com/cappyandcarrie" target="_blank" rel="noopener">
+        <span>X</span>
+        <small>@cappyandcarrie</small>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 Cappy &amp; Co.</p>
+    <p class="tiny" data-en="Prices are Amazon.com list prices as of Dec 30, 2026." data-ja="価格は2026年12月30日時点のAmazon.com表示価格です。" data-ko="가격은 2026-12-30 기준 Amazon.com 표시가입니다.">Prices are Amazon.com list prices as of Dec 30, 2026.</p>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var buttons = document.querySelectorAll('.lang button');
+  var nodes = document.querySelectorAll('[data-en]');
+  function apply(lang){
+    document.documentElement.lang = lang;
+    nodes.forEach(function(el){
+      var v = el.getAttribute('data-' + lang);
+      if(v !== null){ el.textContent = v; }
+    });
+    buttons.forEach(function(b){
+      var on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ apply(b.getAttribute('data-lang')); });
+  });
+})();
+</script>
+</body>
+</html>
